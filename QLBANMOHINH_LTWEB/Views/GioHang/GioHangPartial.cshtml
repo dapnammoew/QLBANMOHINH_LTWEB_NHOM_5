@@ -1,0 +1,9 @@
+﻿@* File: Views/GioHang/GioHangPartial.cshtml *@
+
+<a href="@Url.Action("Index", "GioHang")" class="nav-link text-warning font-weight-bold">
+    <i class="fas fa-shopping-cart"></i>
+    Giỏ hàng
+    <span class="badge badge-light text-dark ml-1">
+        @(ViewBag.Tongsoluong != null ? ViewBag.Tongsoluong : 0)
+    </span>
+</a>

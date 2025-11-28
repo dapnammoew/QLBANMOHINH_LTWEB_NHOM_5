@@ -1,0 +1,22 @@
+﻿@model QLBANMOHINH_LTWEB.Models.NHANVIEN
+@{ ViewBag.Title = "Chi Tiết Nhân Viên"; Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml"; }
+
+<h2>Chi Tiết Nhân Viên</h2>
+<div class="card p-4">
+    <dl class="row">
+        <dt class="col-sm-3">Mã NV:</dt>
+        <dd class="col-sm-9">@Model.MANV</dd>
+        <dt class="col-sm-3">Họ Tên:</dt>
+        <dd class="col-sm-9">@Model.TENNV</dd>
+        <dt class="col-sm-3">Số ĐT:</dt>
+        <dd class="col-sm-9">@Model.SDT</dd>
+        <dt class="col-sm-3">Số Đơn Đã Xử Lý:</dt>
+        <dd class="col-sm-9">@Model.DONHANGs.Count</dd>
+        <dt class="col-sm-3">Số Lần Nhập Kho:</dt>
+        <dd class="col-sm-9">@Model.NHAPKHOes.Count</dd>
+    </dl>
+    <div>
+        <a href="@Url.Action("Edit", new { id = Model.MANV })" class="btn btn-warning">Sửa</a>
+        <a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại</a>
+    </div>
+</div>

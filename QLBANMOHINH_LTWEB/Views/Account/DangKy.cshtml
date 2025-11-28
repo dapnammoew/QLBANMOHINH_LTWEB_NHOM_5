@@ -1,0 +1,247 @@
+﻿@model QLBANMOHINH_LTWEB.Models.NGUOIDUNG
+
+@{
+    ViewBag.Title = "Đăng Ký Tài Khoản";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đăng Ký Tài Khoản</title>
+
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    <style>
+       
+
+        body {
+         
+            background: linear-gradient(135deg, #6ab7f5, #4ca2cd);
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        a{
+            text-decoration: none;
+        }
+        
+        .vertical-center {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.15); 
+            border: 1px solid rgba(255, 255, 255, 0.3); 
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            color: #fff;
+        }
+
+       
+        .breadcrumb-custom {
+            text-align: center;
+            font-size: 12px;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+       
+        .form-control {
+            background-color: rgba(255, 255, 255, 0.35);
+            border: none;
+            border-radius: 25px;
+            height: 45px;
+            color: #fff;
+            box-shadow: none;
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+         
+        .form-control::placeholder {
+                color: #f1f1f1;
+         }
+
+        .form-control:focus {
+                background-color: rgba(255, 255, 255, 0.55);
+                box-shadow: none;
+                color: #333;
+         }
+        
+        .btn-custom-main {
+            background-color: rgba(255, 255, 255, 0.4);
+            color: white;
+            font-weight: bold;
+            border-radius: 25px;
+            height: 45px;
+            font-size: 16px;
+            width: 100%;
+            border: 1px solid rgba(255,255,255,0.4);
+            transition: 0.3s;
+        }
+
+        .btn-custom-main:hover {
+                background-color: rgba(255, 255, 255, 0.7);
+                color: #2c3e50;
+        }
+
+  
+        .divider-text {
+            position: relative;
+            text-align: center;
+            margin-top: 25px;
+            margin-bottom: 25px;
+        }
+
+        .divider-text span {
+                padding: 7px 15px;
+                font-size: 12px;
+                background: #fff;
+                border-radius: 15px;
+                color: #5dade2;
+                position: relative;
+                z-index: 1;
+         }
+
+       .divider-text:after {
+                content: "";
+                position: absolute;
+                width: 100%;
+                border-bottom: 1px solid rgba(255,255,255,0.5);
+                top: 50%;
+                left: 0;
+                z-index: 0;
+        }
+
+       
+        .social-btn {
+            border: none;
+            color: white;
+            font-size: 13px;
+            height: 35px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-fb {
+            background-color: #3b5998;
+        }
+
+        .btn-gg {
+            background-color: #e74c3c;
+        }
+
+       
+        .btn-secondary-custom {
+            background-color: rgba(255,255,255,0.3);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .btn-secondary-custom:hover {
+                background-color: rgba(255,255,255,0.5);
+                color: #2c3e50;
+            }
+
+       
+        .alert-custom {
+            background: rgba(231, 76, 60, 0.8);
+            border: none;
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container vertical-center">
+        <div class="row" style="width: 100%;">
+            <div class="col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
+
+                <div class="glass-panel">
+                    <div class="breadcrumb-custom">
+                        Đăng ký tài khoản
+                    </div>
+
+                    @if (ViewBag.Loi != null)
+                    {
+                        <div class="alert alert-custom text-center">
+                            <i class="fa fa-exclamation-triangle"></i> @ViewBag.Loi
+                        </div>
+                    }
+
+                    @using (Html.BeginForm("DangKy", "Account", FormMethod.Post, new { role = "form" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <div class="form-group">
+                            @Html.TextBoxFor(model => model.HOTEN, new { @class = "form-control", @placeholder = "Họ và tên", @required = "required" })
+                            @Html.ValidationMessageFor(model => model.HOTEN, "", new { @class = "text-warning small" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.TextBoxFor(model => model.TENDANGNHAP, new { @class = "form-control", @placeholder = "Tên đăng nhập (hoặc Số điện thoại)", @required = "required" })
+                            @Html.ValidationMessageFor(model => model.TENDANGNHAP, "", new { @class = "text-warning small" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.TextBoxFor(model => model.EMAIL, new { @class = "form-control", @placeholder = "Email", @type = "email", @required = "required" })
+                            @Html.ValidationMessageFor(model => model.EMAIL, "", new { @class = "text-warning small" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.PasswordFor(model => model.MATKHAU, new { @class = "form-control", @placeholder = "Mật khẩu", @required = "required" })
+                            @Html.ValidationMessageFor(model => model.MATKHAU, "", new { @class = "text-warning small" })
+                        </div>
+
+                        <div class="form-group" style="margin-top: 20px;">
+                            <button type="submit" class="btn btn-custom-main">Đăng ký</button>
+                        </div>
+                    }
+
+                    <div class="divider-text">
+                        <span>Hoặc đăng nhập qua</span>
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;">
+                        <div class="col-xs-6">
+                            <button class="btn btn-block social-btn btn-fb">
+                                <a href="#"><i class="fab fa-facebook-f" style="margin-right: 5px;"></i>Facebook</a>
+                            </button>
+                        </div>
+                        <div class="col-xs-6">
+                            <button class="btn btn-block social-btn btn-gg">
+                                <i class="fab fa-google-plus-g" style="margin-right: 5px;"></i> Google
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <a href="@Url.Action("DangNhap", "Account")" class="btn btn-block btn-secondary-custom">Đăng nhập</a>
+                        <a href="@Url.Action("Index", "Home")" class="btn btn-block btn-secondary-custom">Quay về trang chủ</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

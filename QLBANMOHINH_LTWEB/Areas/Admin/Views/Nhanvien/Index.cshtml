@@ -1,0 +1,25 @@
+﻿@model IEnumerable<QLBANMOHINH_LTWEB.Models.NHANVIEN>
+@{ ViewBag.Title = "Danh Sách Nhân Viên"; Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml"; }
+
+<h2 class="mb-3">Danh Sách Nhân Viên</h2>
+<p><a href="@Url.Action("Create")" class="btn btn-success">Thêm Mới</a></p>
+<table class="table table-bordered table-hover">
+    <thead class="thead-dark">
+        <tr><th>Mã NV</th><th>Họ Tên</th><th>SĐT</th><th>Thao tác</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MANV</td>
+                <td>@item.TENNV</td>
+                <td>@item.SDT</td>
+                <td>
+                    <a href="@Url.Action("Edit", new { id=item.MANV })" class="btn btn-warning btn-sm">Sửa</a>
+                    <a href="@Url.Action("Details", new { id=item.MANV })" class="btn btn-info btn-sm">Chi tiết</a>
+                    <a href="@Url.Action("Delete", new { id=item.MANV })" class="btn btn-danger btn-sm">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

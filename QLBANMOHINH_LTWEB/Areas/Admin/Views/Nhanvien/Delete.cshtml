@@ -1,0 +1,33 @@
+﻿@model QLBANMOHINH_LTWEB.Models.NHANVIEN
+@{ ViewBag.Title = "Xóa Nhân Viên"; Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml"; }
+
+<h2 class="text-danger">Xóa Nhân Viên</h2>
+@if (ViewBag.Error != null)
+{<div class="alert alert-danger">@ViewBag.Error</div>}
+
+<div class="card p-4">
+    <h4>Bạn có chắc muốn xóa nhân viên này?</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Họ Tên:</dt>
+        <dd class="col-sm-9">@Model.TENNV</dd>
+        <dt class="col-sm-3">Số ĐT:</dt>
+        <dd class="col-sm-9">@Model.SDT</dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="mt-3">
+            @if (ViewBag.CanDelete == true)
+            {
+                <input type="submit" value="Xóa" class="btn btn-danger" />
+            }
+            else
+            {
+                <button type="button" class="btn btn-secondary" disabled>Không thể xóa</button>
+            }
+            <a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại</a>
+        </div>
+    }
+</div>

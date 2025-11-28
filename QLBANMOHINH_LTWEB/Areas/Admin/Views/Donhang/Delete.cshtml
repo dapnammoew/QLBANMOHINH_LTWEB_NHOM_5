@@ -1,0 +1,21 @@
+﻿@model QLBANMOHINH_LTWEB.Models.DONHANG
+
+@{
+    ViewBag.Title = "Xóa Đơn Hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="alert alert-danger">
+    <h3><i class="fas fa-exclamation-triangle"></i> Cảnh báo xóa đơn hàng!</h3>
+    <p>Bạn có chắc muốn xóa đơn hàng <strong>#@Model.MADH</strong> của khách <strong>@Model.KHACHHANG.TENKH</strong>?</p>
+    <p>Hành động này sẽ xóa luôn lịch sử mua hàng chi tiết của đơn này.</p>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="form-actions no-color">
+        <input type="submit" value="Xác Nhận Xóa" class="btn btn-danger btn-lg" />
+        <a href="@Url.Action("Index")" class="btn btn-secondary btn-lg">Hủy bỏ</a>
+    </div>
+}

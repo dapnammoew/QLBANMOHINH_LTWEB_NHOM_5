@@ -1,0 +1,185 @@
+﻿@model IEnumerable<QLBANMOHINH_LTWEB.Models.SANPHAM>
+
+@{
+    ViewBag.Title = "Danh Sách Sản Phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var dsLoai = ViewBag.LoaiSanPhams as List<QLBANMOHINH_LTWEB.Models.LOAISANPHAM>;
+    var dsThuongHieu = ViewBag.ThuongHieux as List<QLBANMOHINH_LTWEB.Models.THUONGHIEU>;
+
+    int? curMaloai = ViewBag.Maloai as int?;
+    int? curMathuonghieu = ViewBag.Mathuonghieu as int?;
+    string curSearch = ViewBag.CurrentSearch as string;
+    string curSort = ViewBag.CurrentSort as string;
+}
+
+<style>
+    
+    .product-card {
+        transition: all 0.3s ease-in-out;
+        border: 1px solid #eee;
+    }
+
+    .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important; 
+            border-color: #007bff;
+    }
+
+    
+    .img-wrap {
+        overflow: hidden;
+        border-top-left-radius: calc(0.25rem - 1px);
+        border-top-right-radius: calc(0.25rem - 1px);
+    }
+
+    .product-card img {
+        transition: transform 0.5s ease;
+    }
+
+    .product-card:hover img {
+        transform: scale(1.08);
+    }
+
+   
+    .filter-link {
+        transition: all 0.2s;
+    }
+
+    .filter-link:hover {
+            background-color: #f1f8ff;
+            padding-left: 25px !important;
+            color: #007bff;
+            font-weight: 500;
+     }
+
+   
+    .list-group-item.active {
+        z-index: 2;
+        color: #fff;
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+</style>
+
+<div class="container" style="margin-top: 30px;">
+    <div class="row">
+
+        @* SIDEBAR LỌC *@
+        <div class="col-md-3">
+            <h4 class="text-primary">Bộ Lọc</h4>
+            <a href="@Url.Action("DanhSach", "SanPham")" class="btn btn-danger btn-sm mb-3 w-100">❌ Xóa Bộ Lọc</a>
+
+            @* 1. Lọc Theo Loại *@
+            <div class="card mb-3 shadow-sm">
+                <div class="card-header font-weight-bold bg-white">Loại Sản Phẩm</div>
+                <div class="list-group list-group-flush">
+                    @foreach (var loai in dsLoai)
+                    {
+                        <a href="@Url.Action("DanhSach", "SanPham", new { maloai = loai.MALOAI, mathuonghieu = curMathuonghieu, search = curSearch, sapxep = curSort })"
+                           class="list-group-item list-group-item-action filter-link @(curMaloai == loai.MALOAI ? "active" : "")">
+                            @loai.TENLOAI
+                        </a>
+                    }
+                </div>
+            </div>
+
+            @* 2. Lọc Theo Thương Hiệu *@
+            <div class="card mb-3 shadow-sm">
+                <div class="card-header font-weight-bold bg-white">Thương Hiệu</div>
+                <div class="list-group list-group-flush">
+                    @foreach (var th in dsThuongHieu)
+                    {
+                        <a href="@Url.Action("DanhSach", "SanPham", new { maloai = curMaloai, mathuonghieu = th.MATH, search = curSearch, sapxep = curSort })"
+                           class="list-group-item list-group-item-action filter-link @(curMathuonghieu == th.MATH ? "active" : "")">
+                            @th.TENTH
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        @* DANH SÁCH SẢN PHẨM  *@
+        <div class="col-md-9">
+
+            @* FORM TÌM KIẾM & SẮP XẾP *@
+            <div class="card p-3 mb-3 bg-white shadow-sm border-0">
+                @using (Html.BeginForm("DanhSach", "SanPham", FormMethod.Get, new { @class = "row align-items-center" }))
+                {
+                    <input type="hidden" name="maloai" value="@curMaloai" />
+                    <input type="hidden" name="mathuonghieu" value="@curMathuonghieu" />
+
+                    @* Ô Tìm Kiếm *@
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" name="search" class="form-control" placeholder="Nhập tên sản phẩm..." value="@curSearch">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" type="submit">🔍 Tìm</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    @* Dropdown Sắp Xếp *@
+                    <div class="col-md-6 text-right">
+                        <label class="mr-2 font-weight-bold">Sắp xếp:</label>
+                        <select name="sapxep" class="form-control d-inline-block w-50" onchange="this.form.submit()">
+                            <option value="">-- Mặc định --</option>
+                            <option value="giathap" @(curSort == "giathap" ? "selected" : "")>Giá: Thấp ➡️ Cao</option>
+                            <option value="giacao" @(curSort == "giacao" ? "selected" : "")>Giá: Cao ➡️ Thấp</option>
+                            <option value="tenaz" @(curSort == "tenaz" ? "selected" : "")>Tên: A ➡️ Z</option>
+                            <option value="tenza" @(curSort == "tenza" ? "selected" : "")>Tên: Z ➡️ A</option>
+                        </select>
+                    </div>
+                }
+            </div>
+
+            <h4>
+                Danh Sách
+                @if (ViewBag.TenLoaiHienTai != null)
+                {<span class="text-info">/ @ViewBag.TenLoaiHienTai</span>}
+                @if (ViewBag.TenThuongHieuHienTai != null)
+                {<span class="text-info">/ @ViewBag.TenThuongHieuHienTai</span>}
+                <small class="text-muted">(@Model.Count() sản phẩm)</small>
+            </h4>
+            <hr />
+
+            <div class="row">
+                @if (Model.Count() == 0)
+                {
+                    <div class="col-12">
+                        <div class="alert alert-warning text-center">Không tìm thấy sản phẩm nào!</div>
+                    </div>
+                }
+
+                @* Sản phẩm *@
+                @foreach (var item in Model)
+                {
+                    string anhDaiDien = "default.jpg";
+                    var anhDauTien = item.ANHSANPHAMs.FirstOrDefault();
+                    if (anhDauTien != null) { anhDaiDien = anhDauTien.LINKANH; }
+
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm product-card">
+                            <a href="@Url.Action("Details", "SanPham", new { id = item.MASP })" class="img-wrap">
+                                <img class="card-img-top" src="~/Content/images/@anhDaiDien" alt="@item.TENSP" style="height: 200px; object-fit: cover;">
+                            </a>
+                            <div class="card-body">
+                                <h5 class="card-title text-truncate" title="@item.TENSP">
+                                    <a href="@Url.Action("Details", "SanPham", new { id = item.MASP })" style="color: #333; text-decoration: none;">@item.TENSP</a>
+                                </h5>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="text-danger font-weight-bold" style="font-size: 1.1em;">@item.GIA.ToString("N0") đ</span>
+                                </div>
+                                <p class="card-text small text-muted mt-2">
+                                    @if (item.THUONGHIEU != null)
+                                    {<span>Hãng: @item.THUONGHIEU.TENTH</span>}
+                                </p>
+                                <a href="@Url.Action("Details", "SanPham", new { id = item.MASP })" class="btn btn-outline-primary btn-sm btn-block">Xem Chi Tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

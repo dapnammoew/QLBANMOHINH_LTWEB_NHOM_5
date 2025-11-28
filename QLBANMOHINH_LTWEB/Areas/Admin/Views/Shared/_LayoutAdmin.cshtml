@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Quản Trị Hệ Thống</title>
+
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            overflow-x: hidden;
+            font-family: sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        /* --- WRAPPER --- */
+        #wrapper {
+            display: flex;
+            width: 100%;
+            align-items: stretch;
+            transition: all 0.3s;
+        }
+
+        /* --- SIDEBAR --- */
+        #sidebar {
+            min-width: 250px;
+            max-width: 250px;
+            background: #343a40;
+            color: #fff;
+            transition: all 0.3s;
+            min-height: 100vh;
+            margin-left: 0;
+        }
+
+            
+        #sidebar.active {
+                margin-left: -250px;
+        }
+
+        #sidebar .sidebar-header {
+                padding: 20px;
+                background: #212529;
+                text-align: center;
+                font-weight: bold;
+                border-bottom: 1px solid #4b545c;
+        }
+
+        #sidebar ul.components {
+                padding: 20px 0;
+        }
+
+        #sidebar ul li a {
+                padding: 15px 25px;
+                font-size: 1.1em;
+                display: block;
+                color: #cfd8dc;
+                text-decoration: none;
+                border-left: 4px solid transparent;
+        }
+
+        #sidebar ul li a:hover {
+                    color: #fff;
+                    background: #495057;
+                    border-left: 4px solid #17a2b8;
+        }
+
+        #sidebar ul li a i {
+                    margin-right: 10px;
+                    width: 25px;
+                    text-align: center;
+        }
+
+       
+        #content {
+            width: 100%;
+            padding: 0;
+            min-height: 100vh;
+            transition: all 0.3s;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            padding: 10px 20px;
+            background: #fff;
+            border-bottom: 1px solid #dee2e6;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .btn-toggle {
+            background: #343a40;
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="wrapper">
+        <nav id="sidebar">
+            <div class="sidebar-header">QUẢN TRỊ VIÊN</div>
+
+            <ul class="list-unstyled components">
+                <li><a href="@Url.Action("Index", "SanPham", new { area = "Admin" })"><i class="fas fa-box"></i> Sản Phẩm</a></li>
+                <li><a href="@Url.Action("Index", "DonHang", new { area = "Admin" })"><i class="fas fa-shopping-cart"></i> Đơn Hàng</a></li>
+                <li><a href="@Url.Action("Index", "KhachHang", new { area = "Admin" })"><i class="fas fa-users"></i> Khách Hàng</a></li>
+                <li><a href="@Url.Action("Index", "NhanVien", new { area = "Admin" })"><i class="fas fa-user-tie"></i> Nhân Viên</a></li>
+                <li><a href="@Url.Action("Index", "NhapKho", new { area = "Admin" })"><i class="fas fa-warehouse"></i> Nhập Kho</a></li>
+                <li><a href="@Url.Action("Index", "ThongKe", new { area = "Admin" })"><i class="fas fa-chart-line"></i> Thống Kê</a></li>
+                <li><hr style="border-top: 1px solid #4b545c;"></li>
+                <li><a href="@Url.Action("Index", "SanPham", new { area = "" })" target="_blank"><i class="fas fa-globe"></i> Xem Website</a></li>
+            </ul>
+        </nav>
+
+        <div id="content">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <div class="container-fluid">
+                    <button type="button" id="sidebarCollapse" class="btn-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+
+                    <div class="ml-auto">
+                        <a href="@Url.Action("DangXuat", "Account", new { area = "" })" class="btn btn-danger btn-sm font-weight-bold">
+                            <i class="fas fa-sign-out-alt"></i> Đăng Xuất
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container-fluid p-4">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <script src="~/Scripts/jquery-3.4.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#sidebarCollapse').on('click', function () {
+                $('#sidebar').toggleClass('active');
+            });
+        });
+    </script>
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

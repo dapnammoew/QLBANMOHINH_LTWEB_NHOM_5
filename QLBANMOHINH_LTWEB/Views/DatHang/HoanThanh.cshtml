@@ -1,0 +1,22 @@
+﻿@{
+    ViewBag.Title = "Đặt Hàng Thành Công";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container text-center" style="margin-top: 100px; margin-bottom: 100px;">
+    <div class="card shadow border-success" style="max-width: 600px; margin: 0 auto;">
+        <div class="card-body p-5">
+            <h1 class="display-1 text-success mb-4">🎉</h1>
+            <h2 class="card-title text-success">Đặt Hàng Thành Công!</h2>
+            <p class="card-text lead mt-3">Cảm ơn bạn đã tin tưởng và mua sắm tại cửa hàng của chúng tôi.</p>
+            <hr />
+            <p class="text-muted">Đơn hàng của bạn đang được xử lý và sẽ được giao trong thời gian sớm nhất.</p>
+
+            <div class="mt-4">
+                <a href="@Url.Action("Index", "SanPham")" class="btn btn-primary btn-lg px-4">
+                    Tiếp Tục Mua Sắm
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

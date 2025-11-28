@@ -1,0 +1,237 @@
+﻿@model QLBANMOHINH_LTWEB.Models.NGUOIDUNG
+
+@{
+    ViewBag.Title = "Đăng Nhập";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đăng Nhập</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #56CCF2, #2F80ED);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            overflow: hidden;
+        }
+
+       
+        .bg-decoration {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(white 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 40px 30px;
+            width: 400px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            color: white;
+            text-align: center;
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.4);
+            border: none;
+            border-radius: 30px;
+            height: 45px;
+            color: #fff;
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        .form-control::placeholder {
+                color: #f0f0f0;
+        }
+
+        .form-control:focus {
+                background: rgba(255, 255, 255, 0.6);
+                box-shadow: none;
+                color: #333;
+            }
+
+        .btn-login {
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 30px;
+            width: 100%;
+            height: 45px;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover {
+                background: rgba(255, 255, 255, 0.6);
+                color: #0056b3;
+         }
+
+        .forgot-pass {
+            display: block;
+            text-align: left;
+            color: #fff;
+            margin-top: -10px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .forgot-pass i {
+                margin-right: 5px;
+         }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 20px 0;
+            color: rgba(255,255,255,0.8);
+            font-size: 12px;
+        }
+
+        .divider::before, .divider::after {
+                content: '';
+                flex: 1;
+                border-bottom: 1px solid rgba(255,255,255,0.3);
+         }
+
+        .divider span {
+                padding: 0 10px;
+                background: rgba(255,255,255,0.2);
+                border-radius: 10px;
+        }
+
+        .social-login {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .btn-social {
+            width: 48%;
+            border: none;
+            height: 35px;
+            border-radius: 5px;
+            color: white;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-fb {
+            background-color: #3b5998;
+        }
+
+        .btn-gg {
+            background-color: #db4437;
+        }
+
+        .bottom-actions h4 {
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .btn-secondary-custom {
+            background: rgba(255, 255, 255, 0.4);
+            border: none;
+            border-radius: 30px;
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            color: white;
+            display: block;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .btn-secondary-custom:hover {
+                background: rgba(255, 255, 255, 0.6);
+                color: #0056b3;
+                text-decoration: none;
+        }
+
+        .alert-danger {
+            background: rgba(220, 53, 69, 0.8);
+            border: none;
+            color: white;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-decoration"></div>
+
+    <div class="login-card">
+        @* Hiển thị thông báo lỗi *@
+        @if (ViewBag.Loi != null)
+        {
+            <div class="alert alert-danger" role="alert">
+                <i class="fas fa-exclamation-circle"></i> @ViewBag.Loi
+            </div>
+        }
+        @if (TempData["ThanhCong"] != null)
+        {
+            <div class="alert alert-success" role="alert">
+                @TempData["ThanhCong"]
+            </div>
+        }
+
+        @using (Html.BeginForm("DangNhap", "Account", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                <input type="text" name="tendangnhap" class="form-control" placeholder="Email hoặc Tên đăng nhập" required />
+            </div>
+
+            <div class="form-group">
+                <input type="password" name="matkhau" class="form-control" placeholder="Mật khẩu" required />
+            </div>
+
+            <button type="submit" class="btn btn-login">Đăng nhập</button>
+
+            <div style="margin-top: 10px; text-align: left;">
+                <a href="#" class="forgot-pass"><i class="fas fa-question-circle"></i> Quên mật khẩu</a>
+            </div>
+        }
+
+        <div class="divider">
+            <span>Hoặc đăng nhập qua</span>
+        </div>
+
+        <div class="social-login">
+            <button class="btn btn-social btn-fb"><i class="fab fa-facebook-f" style="margin-right:5px;"></i> Facebook</button>
+            <button class="btn btn-social btn-gg"><i class="fab fa-google-plus-g" style="margin-right:5px;"></i> Google</button>
+        </div>
+
+        <div class="bottom-actions">
+            <h4>Đăng ký</h4>
+            <a href="@Url.Action("DangKy", "Account")" class="btn btn-secondary-custom">Tạo tài khoản</a>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-secondary-custom">Quay về trang chủ</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+﻿@model QLBANMOHINH_LTWEB.Models.SANPHAM
+
+@{
+    ViewBag.Title = "Chi Tiết Sản Phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+
+    // Xử lý lấy ảnh đại diện
+    string imgInfo = "default.jpg";
+    var anh = Model.ANHSANPHAMs.FirstOrDefault();
+    if (anh != null)
+    {
+        imgInfo = anh.LINKANH;
+    }
+}
+
+<h2 class="mb-4">📄 Chi Tiết Sản Phẩm</h2>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-info text-white">
+        <h4 class="mb-0">@Model.TENSP</h4>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            @* Cột Trái: Hình Ảnh *@
+            <div class="col-md-4 text-center">
+                <div class="p-2 border rounded">
+                    <img src="~/Content/images/@imgInfo" class="img-fluid" style="max-height: 400px; object-fit: contain;" alt="@Model.TENSP" />
+                </div>
+                <p class="mt-2 text-muted small">Tên file: @imgInfo</p>
+            </div>
+
+            @* Cột Phải: Thông Tin *@
+            <div class="col-md-8">
+                <table class="table table-bordered table-striped">
+                    <tr>
+                        <th style="width: 150px;">Mã Sản Phẩm</th>
+                        <td>#@Model.MASP</td>
+                    </tr>
+                    <tr>
+                        <th>Tên Sản Phẩm</th>
+                        <td><strong>@Model.TENSP</strong></td>
+                    </tr>
+                    <tr>
+                        <th>Loại</th>
+                        <td>@(Model.LOAISANPHAM != null ? Model.LOAISANPHAM.TENLOAI : "Chưa phân loại")</td>
+                    </tr>
+                    <tr>
+                        <th>Thương Hiệu</th>
+                        <td>@(Model.THUONGHIEU != null ? Model.THUONGHIEU.TENTH : "Chưa xác định")</td>
+                    </tr>
+                    <tr>
+                        <th>Giá Bán</th>
+                        <td class="text-danger font-weight-bold" style="font-size: 1.2em;">
+                            @Model.GIA.ToString("N0") VNĐ
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Tồn Kho</th>
+                        <td>
+                            @if (Model.SOLUONGTON > 0)
+                            {
+                                <span class="badge badge-success">Còn hàng (@Model.SOLUONGTON)</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-danger">Hết hàng</span>
+                            }
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="mt-3">
+                    <h5>Mô Tả:</h5>
+                    <div class="p-3 bg-light border rounded">
+                        @* Sử dụng Html.Raw để hiển thị nếu mô tả có chứa thẻ HTML *@
+                        @Html.Raw(Model.MOTA)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <a href="@Url.Action("Edit", new { id = Model.MASP })" class="btn btn-warning">
+            <i class="fas fa-edit"></i> Chỉnh Sửa
+        </a>
+        <a href="@Url.Action("Index")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Quay lại danh sách
+        </a>
+    </div>
+</div>

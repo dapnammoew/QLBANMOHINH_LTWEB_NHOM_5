@@ -1,0 +1,31 @@
+﻿@model IEnumerable<QLBANMOHINH_LTWEB.Models.NHAPKHO>
+@{ ViewBag.Title = "Quản Lý Nhập Kho"; Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml"; }
+
+<h2 class="mb-3">Lịch Sử Nhập Kho</h2>
+
+<div class="card shadow-sm">
+    <table class="table table-hover table-bordered">
+        <thead class="thead-dark">
+            <tr>
+                <th>Mã Phiếu</th>
+                <th>Ngày Nhập</th>
+                <th>Nhân Viên Nhập</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>#@item.MANK</td>
+                    <td>@string.Format("{0:dd/MM/yyyy HH:mm}", item.NGAYNHAP)</td>
+                    <td>@(item.NHANVIEN != null ? item.NHANVIEN.TENNV : "N/A")</td>
+                    <td>
+                        <a href="@Url.Action("Details", new { id=item.MANK })" class="btn btn-info btn-sm">Chi tiết</a>
+                        <a href="@Url.Action("Delete", new { id=item.MANK })" class="btn btn-danger btn-sm">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

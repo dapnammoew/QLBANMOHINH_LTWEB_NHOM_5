@@ -1,0 +1,21 @@
+﻿@model QLBANMOHINH_LTWEB.Models.KHACHHANG
+@{ ViewBag.Title = "Xóa Khách Hàng"; Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml"; }
+
+<h2 class="text-danger">Xóa Khách Hàng?</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<div class="card p-3">
+    <h4>@Model.TENKH</h4>
+    <p>SĐT: @Model.SDT | Email: @Model.EMAIL</p>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger">Xác Nhận Xóa</button>
+        <a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại</a>
+    }
+</div>

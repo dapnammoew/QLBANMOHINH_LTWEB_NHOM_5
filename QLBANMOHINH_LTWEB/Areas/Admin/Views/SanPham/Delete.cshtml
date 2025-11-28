@@ -1,0 +1,37 @@
+﻿@model QLBANMOHINH_LTWEB.Models.SANPHAM
+
+@{
+    ViewBag.Title = "Xóa Sản Phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="alert alert-danger">
+    <h3><i class="fas fa-exclamation-triangle"></i> Bạn có chắc muốn xóa sản phẩm này?</h3>
+    <p>Hành động này sẽ xóa sản phẩm và hình ảnh liên quan vĩnh viễn.</p>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <h4>@Model.TENSP</h4>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt>Giá:</dt>
+            <dd>@Model.GIA.ToString("N0") VNĐ</dd>
+
+            <dt>Loại:</dt>
+            <dd>@(Model.LOAISANPHAM != null ? Model.LOAISANPHAM.TENLOAI : "")</dd>
+
+            <dt>Thương hiệu:</dt>
+            <dd>@(Model.THUONGHIEU != null ? Model.THUONGHIEU.TENTH : "")</dd>
+        </dl>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <div class="form-actions no-color">
+                <input type="submit" value="Xác Nhận Xóa" class="btn btn-danger" />
+                <a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại</a>
+            </div>
+        }
+    </div>
+</div>

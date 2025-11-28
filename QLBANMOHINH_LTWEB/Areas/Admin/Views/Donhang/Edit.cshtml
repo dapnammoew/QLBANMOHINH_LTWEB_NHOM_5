@@ -1,0 +1,43 @@
+﻿@model QLBANMOHINH_LTWEB.Models.DONHANG
+
+@{
+    ViewBag.Title = "Cập Nhật Đơn Hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2>Cập Nhật Đơn Hàng #@Model.MADH</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.MADH)
+    @Html.HiddenFor(model => model.MAKH) 
+    @Html.HiddenFor(model => model.TONGTIEN)
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group row">
+            <label class="control-label col-md-2">Ngày Đặt</label>
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.NGAYDAT, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+
+        <div class="form-group row mt-3">
+            <label class="control-label col-md-2">Nhân Viên Xử Lý</label>
+            <div class="col-md-10">
+                @Html.DropDownList("MANV", null, "--- Chọn Nhân Viên ---", htmlAttributes: new { @class = "form-control" })
+                <small class="text-muted">Chọn nhân viên chịu trách nhiệm đơn hàng này.</small>
+            </div>
+        </div>
+
+        <div class="form-group mt-4">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Lưu Cập Nhật" class="btn btn-primary" />
+                <a href="@Url.Action("Index")" class="btn btn-secondary">Hủy</a>
+            </div>
+        </div>
+    </div>
+}

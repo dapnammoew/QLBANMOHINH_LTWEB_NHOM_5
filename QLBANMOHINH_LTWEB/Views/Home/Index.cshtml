@@ -1,0 +1,81 @@
+﻿@model IEnumerable<QLBANMOHINH_LTWEB.Models.SANPHAM>
+
+@{
+    ViewBag.Title = "Trang Chủ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+
+    <div class="row mb-5">
+        <div class="col-md-8">
+
+            <img src="~/Content/images/banner-big.jpg" onerror="this.src='https://via.placeholder.com/800x500?text=NEW+ARRIVAL'" class="w-100 h-100" style="object-fit: cover;">
+        </div>
+        <div class="col-md-4">
+
+            <img src="~/Content/images/banner-small-1.jpg" onerror="this.src='https://via.placeholder.com/400x240?text=PRE-ORDER'" class="w-100 mb-3">
+
+            <img src="~/Content/images/banner-small-2.jpg" onerror="this.src='https://via.placeholder.com/400x240?text=SALE+OFF'" class="w-100">
+        </div>
+    </div>
+
+    <div class="text-center mb-5">
+        <h4 class="font-weight-bold text-uppercase mb-4" style="border-bottom: 2px solid #d32f2f; display: inline-block; padding-bottom: 5px;">Hot Series</h4>
+
+        <div class="row justify-content-center">
+            <div class="col-4 col-md-2 mb-3">
+                <a href="@Url.Action("DanhSach", "SanPham", new { search = "One Piece" })">
+                    <img src="~/Content/images/icon-op.jpg" onerror="this.src='https://via.placeholder.com/100'" class="rounded-circle border p-1" style="width: 80px; height: 80px; object-fit: cover;">
+                    <div class="mt-2 font-weight-bold small text-dark">ONE PIECE</div>
+                </a>
+            </div>
+            <div class="col-4 col-md-2 mb-3">
+                <a href="@Url.Action("DanhSach", "SanPham", new { search = "Dragon Ball" })">
+                    <img src="~/Content/images/icon-db.jpg" onerror="this.src='https://via.placeholder.com/100'" class="rounded-circle border p-1" style="width: 80px; height: 80px; object-fit: cover;">
+                    <div class="mt-2 font-weight-bold small text-dark">DRAGON BALL</div>
+                </a>
+            </div>
+            <div class="col-4 col-md-2 mb-3">
+                <a href="@Url.Action("DanhSach", "SanPham", new { search = "Naruto" })">
+                    <img src="~/Content/images/icon-naruto.jpg" onerror="this.src='https://via.placeholder.com/100'" class="rounded-circle border p-1" style="width: 80px; height: 80px; object-fit: cover;">
+                    <div class="mt-2 font-weight-bold small text-dark">NARUTO</div>
+                </a>
+            </div>
+            <div class="col-4 col-md-2 mb-3">
+                <a href="@Url.Action("DanhSach", "SanPham", new { search = "Kimetsu" })">
+                    <img src="~/Content/images/icon-kimetsu.jpg" onerror="this.src='https://via.placeholder.com/100'" class="rounded-circle border p-1" style="width: 80px; height: 80px; object-fit: cover;">
+                    <div class="mt-2 font-weight-bold small text-dark">KIMETSU</div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <h4 class="font-weight-bold mb-4">SẢN PHẨM MỚI</h4>
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            string img = "default.jpg";
+            var anh = item.ANHSANPHAMs.FirstOrDefault();
+            if (anh != null) { img = anh.LINKANH; }
+
+            <div class="col-lg-3 col-md-4 col-6">
+                <div class="product-card">
+                    <a href="@Url.Action("Details", "SanPham", new { id = item.MASP })">
+                        <div class="product-img-wrap">
+                            <img src="~/Content/images/@img" alt="@item.TENSP">
+                        </div>
+                        <div class="text-center">
+                            <span class="product-title">@item.TENSP</span>
+                            <div class="product-price">@item.GIA.ToString("N0")₫</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="@Url.Action("DanhSach", "SanPham")" class="btn btn-outline-dark">XEM TẤT CẢ</a>
+    </div>
+</div>
