@@ -6,7 +6,6 @@ using System.Web.Mvc;
 
 namespace QLBANMOHINH_LTWEB.Areas.Admin
 {
-    // Class này giúp MVC hiểu: "À, có một khu vực tên là Admin"
     public class AdminAreaRegistration : AreaRegistration
     {
         public override string AreaName
